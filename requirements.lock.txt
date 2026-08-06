@@ -6,7 +6,7 @@ openpyxl==3.1.2
 # Pinning CI tools (optional, used by GitHub Actions)
 pip-audit==2.0.3
 bandit==1.8.1
-semgrep==1.30.0
+semgrep==1.172.0
 
 # NOTE: These versions were chosen automatically to provide a reproducible baseline.
 # It's recommended to regenerate this file on a clean environment using:
