@@ -2,6 +2,29 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+import logging
+
+# Configurar logger
+logger = logging.getLogger(__name__)
+if not logger.handlers:
+    handler = logging.StreamHandler()
+    formatter = logging.Formatter('%(asctime)s %(levelname)s %(name)s: %(message)s')
+    handler.setFormatter(formatter)
+    logger.addHandler(handler)
+logger.setLevel(logging.INFO)
+
+# Funciones de saneamiento para export CSV (prevenir CSV/Excel injection)
+def sanitize_csv_field(s):
+    # Previene inyección en Excel/CSV neutralizando líderes =, +, -, @
+    if isinstance(s, str) and s and s[0] in ('=', '+', '-', '@'):
+        return "'" + s
+    return s
+
+def sanitize_dataframe_for_csv(df):
+    # Aplicar saneamiento solo a columnas de tipo object/string
+    for col in df.select_dtypes(include=['object']).columns:
+        df[col] = df[col].apply(sanitize_csv_field)
+    return df
 
 # Configuración de página de Streamlit
 st.set_page_config(
@@ -147,8 +170,10 @@ if uploaded_file is not None:
             # Mostrar la tabla interactiva
             st.dataframe(df_display, use_container_width=True)
             
-            # Botón de descarga
-            csv = df.sort_values(by='Probabilidad_Hogar', ascending=False).to_csv(index=False).encode('utf-8')
+            # Botón de descarga (sanitizamos para evitar inyección en Excel)
+            df_export = df.sort_values(by='Probabilidad_Hogar', ascending=False).copy()
+            df_export = sanitize_dataframe_for_csv(df_export)
+            csv = df_export.to_csv(index=False).encode('utf-8')
             st.download_button(
                 label="📥 Descargar Cartera Completa Puntuada en CSV",
                 data=csv,
@@ -170,6 +195,7 @@ if uploaded_file is not None:
             st.pyplot(fig)
             
     except Exception as e:
-        st.error(f"Ocurrió un error al procesar el archivo: {e}")
+        logger.exception("Ocurrió un error al procesar el archivo de cartera")
+        st.error("Se produjo un error al procesar el archivo. Contacte con el administrador.")
 else:
     st.info("A la espera de que subas un archivo Excel para iniciar el motor de recomendación.")
