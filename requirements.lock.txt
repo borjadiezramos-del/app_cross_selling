@@ -1,0 +1,17 @@
+streamlit==1.26.1
+pandas==2.2.2
+numpy==1.26.2
+matplotlib==3.8.0
+openpyxl==3.1.2
+# Pinning CI tools (optional, used by GitHub Actions)
+pip-audit==2.0.3
+bandit==1.8.1
+semgrep==1.30.0
+
+# NOTE: These versions were chosen automatically to provide a reproducible baseline.
+# It's recommended to regenerate this file on a clean environment using:
+# 1) python -m venv .venv
+# 2) source .venv/bin/activate  (Windows: .venv\Scripts\activate)
+# 3) pip install -r requirements.txt
+# 4) pip freeze > requirements.lock.txt
+# After running and testing, replace the pinned versions above with the output of pip freeze.
