@@ -2,7 +2,7 @@ streamlit==1.26.1
 pandas==2.2.2
 numpy==1.26.2
 matplotlib==3.8.0
-openpyxl==3.1.2
+openpyxl==3.1.5
 # Pinning CI tools (optional, used by GitHub Actions)
 pip-audit==2.0.3
 bandit==1.8.1
